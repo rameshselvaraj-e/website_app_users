@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ 'Edit user' if user else 'New user' }}</h1>
+
+<form
+  action="{% if user %}{{ url_for('update_user', user_id=user.id) }}{% else %}{{ url_for('create_user') }}{% endif %}"
+  method="post"
+  class="form-card"
+>
+  {% if user %}
+    <input type="hidden" name="_method" value="PUT">
+  {% endif %}
+
+  <label>
+    Name
+    <input type="text" name="name" value="{{ user.name if user else '' }}" required>
+  </label>
+
+  <label>
+    Email
+    <input type="email" name="email" value="{{ user.email if user else '' }}" required>
+  </label>
+
+  <label>
+    Mobile
+    <input type="mobile" name="mobile" value="{{ user.mobile if user else '' }}" required>
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn">{{ 'Update' if user else 'Create' }}</button>
+    <a href="{{ url_for('list_users') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}
